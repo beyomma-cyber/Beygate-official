@@ -1,78 +1,74 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="impact-site-verification" value="347e10e1-b2b8-43f8-a9c9-c7b7b2957e7e">
-  <meta name="description" content="Discover products from trusted stores around the world with BEY GATE. Compare and continue to the retailer to buy.">
-  <meta name="theme-color" content="#102b52">
-  <title>BEY GATE — Discover. Compare. Choose.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="impact-site-verification" value="347e10e1-b2b8-43f8-a9c9-c7b7b2957e7e">
+<meta name="description" content="BEY GATE — discover genuine products from retailers around the world. Compare and buy directly from the seller.">
+<meta name="theme-color" content="#101b32">
+<title>BEY GATE — Discover. Compare. Choose.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topline" data-i18n="topline">A world of products. One gateway.</div>
-  <header class="header">
-    <a class="brand" href="#" aria-label="BEY GATE home"><span class="brand-icon">BG</span><span><b>BEY</b><strong>GATE</strong><small data-i18n="tagline">Discover. Compare. Choose.</small></span></a>
-    <div class="tools">
-      <label class="sr-only" for="language" data-i18n="language">Language</label>
-      <select id="language" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select>
-      <button id="savedButton" class="saved" type="button" aria-label="Saved products">♡ <span id="savedCount">0</span></button>
+<div class="announcement" data-i18n="announcement">A world of products. One gateway.</div>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="BEY GATE home"><span class="brand-mark">BG</span><span class="brand-word">BEY<span>GATE</span><small data-i18n="tagline">DISCOVER · COMPARE · CHOOSE</small></span></a>
+  <div class="header-actions">
+    <label class="sr-only" for="language">Language</label>
+    <select id="language" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">عربي</option></select>
+    <button id="savedButton" class="icon-button" type="button" aria-label="Saved products">♡ <span id="savedCount">0</span></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="kicker"><span></span><span data-i18n="kicker">GLOBAL PRODUCT DISCOVERY</span></div>
+      <h1 data-i18n="heroTitle">Find your next favorite.<em> Buy from the source.</em></h1>
+      <p data-i18n="heroText">Explore genuine products from selected retailers. Check the details, compare your options, and complete your purchase directly with the seller.</p>
+      <a class="hero-cta" href="#products" data-i18n="browse">Browse products <b>↗</b></a>
+      <div class="hero-note"><span>✓</span><span data-i18n="heroNote">No middleman checkout · Retailer handles delivery</span></div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow" data-i18n="eyebrow">GLOBAL SHOPPING DISCOVERY</span>
-        <h1 data-i18n="heroTitle">Find what you love.<em> Choose where to buy.</em></h1>
-        <p data-i18n="heroText">Explore products from shopping partners around the world. Compare details, then continue directly to the retailer for checkout.</p>
-        <a class="primary" href="#discover" data-i18n="explore">Explore products <span>↗</span></a>
-        <div class="trust"><span>✦</span><span data-i18n="trust">Independent discovery · Retailer checkout</span></div>
-      </div>
-      <div class="hero-visual" aria-hidden="true"><div class="halo"></div><div class="orb"><span>BEY</span><b>GATE</b><small>GLOBAL DISCOVERY</small></div><div class="float f1">TECH</div><div class="float f2">STYLE</div><div class="float f3">HOME</div></div>
-    </section>
-
-    <section class="categories" id="categories" aria-label="Product categories">
-      <button class="category active" data-category="all" data-i18n="all">All products</button>
-      <button class="category" data-category="tech" data-i18n="tech">Technology</button>
-      <button class="category" data-category="home" data-i18n="home">Home</button>
-      <button class="category" data-category="style" data-i18n="style">Fashion</button>
-      <button class="category" data-category="fitness" data-i18n="fitness">Sports</button>
-      <button class="category" data-category="beauty" data-i18n="beauty">Beauty</button>
-    </section>
-
-    <section class="discover wrap" id="discover">
-      <div class="section-head">
-        <div><span class="eyebrow" data-i18n="curated">DISCOVER BEY GATE</span><h2 data-i18n="discoverTitle">Products worth discovering</h2><p data-i18n="discoverText">Search the collection and explore offers from participating retailers.</p></div>
-        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search products..." data-i18n-placeholder="searchPlaceholder"></label>
-      </div>
-      <div class="product-grid" id="productGrid" aria-live="polite"></div>
-      <div class="empty" id="emptyState">
-        <div class="empty-mark">BG</div>
-        <h3 data-i18n="emptyTitle">Our product collection is being prepared</h3>
-        <p data-i18n="emptyText">New products will appear here once their retailer details and tracked affiliate links have been verified.</p>
-      </div>
-    </section>
-
-    <section class="how wrap">
-      <span class="eyebrow" data-i18n="howEyebrow">HOW BEY GATE WORKS</span><h2 data-i18n="howTitle">A clear path from discovery to purchase</h2>
-      <div class="steps">
-        <article><i>01</i><h3 data-i18n="step1Title">Discover</h3><p data-i18n="step1Text">Browse products selected from participating stores.</p></article>
-        <article><i>02</i><h3 data-i18n="step2Title">Compare</h3><p data-i18n="step2Text">Review product information and retailer details.</p></article>
-        <article><i>03</i><h3 data-i18n="step3Title">Choose your store</h3><p data-i18n="step3Text">Continue to the retailer's website to complete your purchase.</p></article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-main"><a class="footer-logo" href="#">BEY <span>GATE</span></a><p data-i18n="footerText">BEY GATE is a product discovery platform. Purchases are completed on the retailer's website.</p></div>
-    <div class="disclosure"><b data-i18n="disclosureTitle">Affiliate disclosure</b><p data-i18n="disclosureText">Some retailer links may be affiliate links. BEY GATE may earn a commission if you purchase through them, at no additional cost to you. Retailers handle payment, delivery, returns and customer service.</p></div>
-    <div class="copyright">© <span id="year"></span> BEY GATE <span data-i18n="rights">All rights reserved.</span></div>
-  </footer>
-  <script src="products.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="hero-disc"><span>BEY</span><b>GATE</b><small>GLOBAL SHOPPING</small></div>
+      <div class="art-chip chip-top">TECH <i>✦</i></div><div class="art-chip chip-left">STYLE</div><div class="art-chip chip-right">HOME</div>
+    </div>
+  </section>
+  <section class="trust-strip">
+    <div><b>01</b><span data-i18n="trust1">Real retailer listings</span></div>
+    <div><b>02</b><span data-i18n="trust2">Direct-to-seller checkout</span></div>
+    <div><b>03</b><span data-i18n="trust3">Clear product information</span></div>
+  </section>
+  <section class="catalog" id="products">
+    <div class="catalog-heading">
+      <div><div class="kicker"><span></span><span data-i18n="collection">THE BEY GATE COLLECTION</span></div><h2 data-i18n="catalogTitle">Products worth a closer look</h2><p data-i18n="catalogText">A first selection of genuine products from identified retailers.</p></div>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search the collection..." data-i18n-placeholder="searchPlaceholder"></label>
+    </div>
+    <div class="filter-row" id="filters">
+      <button class="filter active" data-category="all" data-i18n="all">All products</button>
+      <button class="filter" data-category="tech" data-i18n="technology">Technology</button>
+      <button class="filter" data-category="home" data-i18n="home">Home</button>
+      <button class="filter" data-category="audio" data-i18n="audio">Audio</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" hidden><div class="empty-icon">BG</div><h3 data-i18n="emptyTitle">No products found</h3><p data-i18n="emptyText">Try another search or category.</p></div>
+  </section>
+  <section class="how-section">
+    <div class="kicker"><span></span><span data-i18n="howKicker">SIMPLE BY DESIGN</span></div><h2 data-i18n="howTitle">Discover here. Purchase there.</h2>
+    <div class="how-grid">
+      <article><span>01</span><h3 data-i18n="step1">Discover</h3><p data-i18n="step1Text">Explore a curated selection of useful products.</p></article>
+      <article><span>02</span><h3 data-i18n="step2">Review</h3><p data-i18n="step2Text">Check the product details, price and retailer.</p></article>
+      <article><span>03</span><h3 data-i18n="step3">Buy direct</h3><p data-i18n="step3Text">Complete checkout securely on the retailer's website.</p></article>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-main"><a class="footer-brand" href="#">BEY<span>GATE</span></a><p data-i18n="footerText">BEY GATE is an independent product discovery platform. Retailers are responsible for checkout, payment, shipping, returns and customer support.</p></div>
+  <div class="disclosure"><b data-i18n="disclosureTitle">Affiliate transparency</b><p data-i18n="disclosureText">Some links may become affiliate links after BEY GATE is approved by the relevant partner programs. The current product links lead to retailer pages; affiliate tracking is not yet activated for these listings.</p></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> BEY GATE</span><span data-i18n="rights">All rights reserved.</span></div>
+</footer>
+<script src="products.js"></script><script src="app.js"></script>
+</body></html>
