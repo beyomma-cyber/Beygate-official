@@ -1,41 +1,116 @@
-const products = [
- {id:1,cat:"tech",icon:"🎧",badge:"FEATURED",name:{en:"Wireless headphones",fr:"Casque sans fil",ar:"سماعات لاسلكية"},desc:{en:"A versatile audio pick for everyday listening.",fr:"Un choix audio polyvalent pour le quotidien.",ar:"اختيار صوتي عملي للاستعمال اليومي."},price:"$39.90",merchant:"Example Retailer"},
- {id:2,cat:"home",icon:"☕",badge:"HOME FIND",name:{en:"Compact coffee maker",fr:"Cafetière compacte",ar:"آلة قهوة صغيرة"},desc:{en:"A space-saving idea for your kitchen.",fr:"Une idée compacte pour votre cuisine.",ar:"فكرة موفرة للمساحة في مطبخك."},price:"$54.00",merchant:"Example Retailer"},
- {id:3,cat:"style",icon:"⌚",badge:"POPULAR",name:{en:"Minimal everyday watch",fr:"Montre minimaliste",ar:"ساعة بتصميم بسيط"},desc:{en:"A clean look that works with many styles.",fr:"Un style épuré facile à assortir.",ar:"تصميم أنيق يناسب إطلالات مختلفة."},price:"$28.50",merchant:"Example Retailer"},
- {id:4,cat:"fitness",icon:"🎒",badge:"SMART FIND",name:{en:"Everyday sport backpack",fr:"Sac à dos sport",ar:"حقيبة رياضية يومية"},desc:{en:"A practical companion for active days.",fr:"Un compagnon pratique pour vos journées actives.",ar:"حقيبة عملية للأيام المليئة بالحركة."},price:"$32.00",merchant:"Example Retailer"},
- {id:5,cat:"beauty",icon:"🧴",badge:"DISCOVERY",name:{en:"Travel care set",fr:"Kit de soins voyage",ar:"مجموعة عناية للسفر"},desc:{en:"A compact set for your travel routine.",fr:"Un kit compact pour vos voyages.",ar:"مجموعة صغيرة لروتين العناية أثناء السفر."},price:"$19.90",merchant:"Example Retailer"},
- {id:6,cat:"tech",icon:"🔋",badge:"TECH FIND",name:{en:"Portable power bank",fr:"Batterie externe",ar:"شاحن متنقل"},desc:{en:"Extra power for busy days on the go.",fr:"De l'énergie en plus lors de vos déplacements.",ar:"طاقة إضافية أثناء التنقل."},price:"$24.90",merchant:"Example Retailer"},
- {id:7,cat:"home",icon:"💡",badge:"HOME FIND",name:{en:"Ambient desk lamp",fr:"Lampe de bureau",ar:"مصباح مكتب"},desc:{en:"A warm touch for your workspace.",fr:"Une touche chaleureuse pour votre espace.",ar:"إضاءة مريحة لمساحة عملك."},price:"$21.00",merchant:"Example Retailer"},
- {id:8,cat:"style",icon:"👜",badge:"STYLE PICK",name:{en:"Everyday tote bag",fr:"Sac cabas quotidien",ar:"حقيبة يومية"},desc:{en:"A simple carry-all for everyday essentials.",fr:"Un sac pratique pour vos essentiels.",ar:"حقيبة عملية لأغراضك اليومية."},price:"$26.00",merchant:"Example Retailer"}
-];
-const t = {
- en:{topline:"Discover great finds from stores around the world",tagline:"Your Gateway to Better Deals.",language:"Language",eyebrow:"A WORLD OF FINDS, ONE GATEWAY",heroTitle:"Find your next<br><em>great discovery.</em>",heroText:"Explore hand-picked products and offers from independent stores and trusted shopping partners around the world.",explore:"Explore products",trustLine:"Discover · Compare · Choose your store",all:"All finds",tech:"Technology",home:"Home",style:"Fashion",fitness:"Sports",beauty:"Beauty",curated:"CURATED DISCOVERIES",discoverTitle:"Explore the latest finds",discoverText:"A starting collection of products to inspire your next discovery.",searchPlaceholder:"Search products...",editorsPick:"THE BEY GATE EDIT",bannerTitle:"Good finds. Clear choices.",bannerText:"Browse product details, compare options and choose the retailer that works for you.",whyEyebrow:"THE BEY GATE WAY",whyTitle:"A clearer way to discover",benefit1Title:"Discover",benefit1Text:"Explore selected products across different categories and stores.",benefit2Title:"Compare",benefit2Text:"Review product information and make your own informed choice.",benefit3Title:"Shop with the retailer",benefit3Text:"Continue to the seller's website for checkout, payment and delivery.",newsletterEyebrow:"THE GOOD-FINDS LETTER",newsletterTitle:"A little inspiration in your inbox.",newsletterText:"Join the list for product discoveries and selected offers. No spam.",emailPlaceholder:"Your email address",subscribe:"Sign me up",newsletterDemo:"Demo form — email subscription is not connected yet.",footerText:"BEY GATE helps you discover products from independent retailers and shopping partners.",products:"Products",categories:"Categories",affiliate:"Affiliate disclosure",privacy:"Privacy",disclosureTitle:"Affiliate disclosure",disclosureText:"Some links may be affiliate links. If you buy through them, BEY GATE may earn a commission at no extra cost to you. Retailers are responsible for orders, payments, returns and delivery.",rights:"All rights reserved.",demoLabel:"Prototype",empty:"No products match your search. Try another keyword.",view:"View at retailer",demoPrice:"Illustrative price",save:"Save product",saved:"Saved",alert:"This is a demonstration listing. No live retailer link is connected.",emailAlert:"Thanks! This demo form is not connected to an email service."},
- fr:{topline:"Découvrez des trouvailles auprès de boutiques du monde entier",tagline:"Votre porte d’entrée vers les bonnes affaires.",language:"Langue",eyebrow:"UN MONDE DE TROUVAILLES, UNE SEULE PORTE",heroTitle:"Trouvez votre prochaine<br><em>belle découverte.</em>",heroText:"Explorez une sélection de produits et d’offres de boutiques indépendantes et de partenaires de confiance dans le monde entier.",explore:"Explorer les produits",trustLine:"Découvrir · Comparer · Choisir sa boutique",all:"Toutes les trouvailles",tech:"Technologie",home:"Maison",style:"Mode",fitness:"Sport",beauty:"Beauté",curated:"SÉLECTION BEY GATE",discoverTitle:"Découvrez les nouveautés",discoverText:"Une première sélection pour inspirer votre prochaine découverte.",searchPlaceholder:"Rechercher des produits...",editorsPick:"LA SÉLECTION BEY GATE",bannerTitle:"De belles trouvailles. Des choix clairs.",bannerText:"Consultez les détails, comparez les options et choisissez le vendeur qui vous convient.",whyEyebrow:"L’ESPRIT BEY GATE",whyTitle:"Une façon plus claire de découvrir",benefit1Title:"Découvrir",benefit1Text:"Explorez des produits sélectionnés dans plusieurs catégories et boutiques.",benefit2Title:"Comparer",benefit2Text:"Consultez les informations et faites un choix éclairé.",benefit3Title:"Acheter chez le vendeur",benefit3Text:"Rendez-vous sur le site du vendeur pour le paiement et la livraison.",newsletterEyebrow:"LA LETTRE DES TROUVAILLES",newsletterTitle:"Un peu d’inspiration dans votre boîte mail.",newsletterText:"Recevez des découvertes et des offres sélectionnées. Sans spam.",emailPlaceholder:"Votre adresse e-mail",subscribe:"S’inscrire",newsletterDemo:"Formulaire de démonstration — abonnement non connecté.",footerText:"BEY GATE vous aide à découvrir des produits de boutiques et partenaires indépendants.",products:"Produits",categories:"Catégories",affiliate:"Transparence affiliation",privacy:"Confidentialité",disclosureTitle:"Transparence affiliation",disclosureText:"Certains liens peuvent être affiliés. Si vous achetez via ces liens, BEY GATE peut recevoir une commission sans frais supplémentaires pour vous. Le vendeur gère les commandes, paiements, retours et livraisons.",rights:"Tous droits réservés.",demoLabel:"Prototype",empty:"Aucun produit ne correspond à votre recherche.",view:"Voir chez le vendeur",demoPrice:"Prix indicatif",save:"Enregistrer",saved:"Enregistré",alert:"Fiche de démonstration. Aucun lien marchand réel n’est connecté.",emailAlert:"Merci ! Ce formulaire de démonstration n’est pas relié à un service e-mail."},
- ar:{topline:"اكتشف منتجات وعروضاً من متاجر حول العالم",tagline:"بوابتك إلى عروض أفضل.",language:"اللغة",eyebrow:"عالم من الاكتشافات عبر بوابة واحدة",heroTitle:"اكتشف منتجك<br><em>المميز القادم.</em>",heroText:"تصفح منتجات وعروضاً مختارة من متاجر مستقلة وشركاء تسوق حول العالم.",explore:"اكتشف المنتجات",trustLine:"اكتشف · قارن · اختر متجرك",all:"كل المنتجات",tech:"التكنولوجيا",home:"المنزل",style:"الأزياء",fitness:"الرياضة",beauty:"الجمال",curated:"اكتشافات مختارة",discoverTitle:"اكتشف أحدث المنتجات",discoverText:"مجموعة أولية من المنتجات لتلهم اكتشافك القادم.",searchPlaceholder:"ابحث عن المنتجات...",editorsPick:"اختيارات BEY GATE",bannerTitle:"اكتشافات جيدة. اختيارات واضحة.",bannerText:"اطلع على تفاصيل المنتجات وقارن الخيارات واختر البائع المناسب لك.",whyEyebrow:"طريقة BEY GATE",whyTitle:"طريقة أوضح لاكتشاف المنتجات",benefit1Title:"اكتشف",benefit1Text:"استكشف منتجات مختارة من فئات ومتاجر متعددة.",benefit2Title:"قارن",benefit2Text:"راجع معلومات المنتج واتخذ قرارك بنفسك.",benefit3Title:"اشترِ من البائع",benefit3Text:"انتقل إلى موقع البائع لإتمام الدفع والشحن.",newsletterEyebrow:"رسالة الاكتشافات",newsletterTitle:"اكتشافات جديدة تصلك إلى بريدك.",newsletterText:"اشترك لتصلك المنتجات والعروض المختارة. دون رسائل مزعجة.",emailPlaceholder:"بريدك الإلكتروني",subscribe:"اشترك",newsletterDemo:"نموذج تجريبي — خدمة الاشتراك بالبريد غير متصلة بعد.",footerText:"تساعدك BEY GATE على اكتشاف منتجات المتاجر المستقلة وشركاء التسوق.",products:"المنتجات",categories:"الفئات",affiliate:"الإفصاح عن العمولة",privacy:"الخصوصية",disclosureTitle:"الإفصاح عن روابط العمولة",disclosureText:"قد تتضمن بعض الروابط روابط تسويق بالعمولة. إذا اشتريت عبرها، فقد تحصل BEY GATE على عمولة دون تكلفة إضافية عليك. البائع مسؤول عن الطلب والدفع والإرجاع والتوصيل.",rights:"جميع الحقوق محفوظة.",demoLabel:"نسخة تجريبية",empty:"لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى.",view:"عرض لدى البائع",demoPrice:"سعر توضيحي",save:"حفظ المنتج",saved:"تم الحفظ",alert:"هذه بطاقة تجريبية. لا يوجد رابط حقيقي للبائع حالياً.",emailAlert:"شكراً! نموذج التجربة غير متصل بخدمة بريد إلكتروني."}
-};
-let lang="en", activeCategory="all", saved=new Set();
-const $=s=>document.querySelector(s);
-function render(){
- const q=$("#search").value.trim().toLowerCase();
- const filtered=products.filter(p=>(activeCategory==="all"||p.cat===activeCategory)&&(!q||p.name[lang].toLowerCase().includes(q)||p.desc[lang].toLowerCase().includes(q)||p.merchant.toLowerCase().includes(q)));
- $("#productGrid").innerHTML=filtered.map(p=>`<article class="product-card"><div class="product-visual"><span class="product-badge">${p.badge}</span><button class="save-btn" data-save="${p.id}" aria-label="${t[lang].save}">${saved.has(p.id)?"♥":"♡"}</button><span>${p.icon}</span></div><div class="product-info"><span class="product-category">${p.cat}</span><h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p><div class="product-bottom"><span class="product-price">${p.price}<small>${t[lang].demoPrice}</small></span><button class="view-btn" data-view="${p.id}">${t[lang].view} ↗</button></div><div class="product-note">${p.merchant} · ${t[lang].demoLabel}</div></div></article>`).join("");
- $("#emptyState").hidden=filtered.length>0;
- $("#savedCount").textContent=saved.size;
-}
-function setLanguage(next){
- lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dir=lang==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(t[lang][key])el.innerHTML=t[lang][key]});
- document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(t[lang][key])el.placeholder=t[lang][key]});
- render();
-}
-$("#language").addEventListener("change",e=>setLanguage(e.target.value));
-$("#search").addEventListener("input",render);
-document.querySelectorAll(".category").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===btn));render()}));
-$("#productGrid").addEventListener("click",e=>{
- const save=e.target.closest("[data-save]");if(save){const id=Number(save.dataset.save);saved.has(id)?saved.delete(id):saved.add(id);render();return}
- if(e.target.closest("[data-view]"))alert(t[lang].alert);
-});
-$("#savedButton").addEventListener("click",()=>{const names=products.filter(p=>saved.has(p.id)).map(p=>p.name[lang]);alert(names.length?names.join("\n"):t[lang].saved+": 0")});
-$("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();alert(t[lang].emailAlert);});
-$("#year").textContent=new Date().getFullYear();
-render();
+(() => {
+  "use strict";
+  const products = Array.isArray(window.BEY_GATE_PRODUCTS) ? window.BEY_GATE_PRODUCTS : [];
+  const translations = {
+    en: {
+      topline:"A world of products. One gateway.", tagline:"Discover. Compare. Choose.", language:"Language",
+      eyebrow:"GLOBAL SHOPPING DISCOVERY", heroTitle:'Find what you love.<em> Choose where to buy.</em>',
+      heroText:"Explore products from shopping partners around the world. Compare details, then continue directly to the retailer for checkout.",
+      explore:"Explore products", trust:"Independent discovery · Retailer checkout", all:"All products", tech:"Technology",
+      home:"Home", style:"Fashion", fitness:"Sports", beauty:"Beauty", curated:"DISCOVER BEY GATE",
+      discoverTitle:"Products worth discovering", discoverText:"Search the collection and explore offers from participating retailers.",
+      searchPlaceholder:"Search products...", emptyTitle:"Our product collection is being prepared",
+      emptyText:"New products will appear here once their retailer details and tracked affiliate links have been verified.",
+      howEyebrow:"HOW BEY GATE WORKS", howTitle:"A clear path from discovery to purchase", step1Title:"Discover",
+      step1Text:"Browse products selected from participating stores.", step2Title:"Compare",
+      step2Text:"Review product information and retailer details.", step3Title:"Choose your store",
+      step3Text:"Continue to the retailer's website to complete your purchase.", footerText:"BEY GATE is a product discovery platform. Purchases are completed on the retailer's website.",
+      disclosureTitle:"Affiliate disclosure", disclosureText:"Some retailer links may be affiliate links. BEY GATE may earn a commission if you purchase through them, at no additional cost to you. Retailers handle payment, delivery, returns and customer service.",
+      rights:"All rights reserved.", view:"Visit retailer", saved:"Saved products", noneSaved:"You have no saved products yet.", noResults:"No products match your search."
+    },
+    fr: {
+      topline:"Des produits du monde entier. Une seule porte d’entrée.", tagline:"Découvrir. Comparer. Choisir.", language:"Langue",
+      eyebrow:"DÉCOUVERTE SHOPPING INTERNATIONALE", heroTitle:'Trouvez ce que vous aimez.<em> Choisissez où acheter.</em>',
+      heroText:"Découvrez des produits de partenaires commerciaux du monde entier. Comparez les informations, puis rendez-vous directement chez le vendeur.",
+      explore:"Explorer les produits", trust:"Découverte indépendante · Achat chez le vendeur", all:"Tous les produits", tech:"Technologie",
+      home:"Maison", style:"Mode", fitness:"Sport", beauty:"Beauté", curated:"DÉCOUVRIR BEY GATE",
+      discoverTitle:"Des produits à découvrir", discoverText:"Recherchez dans la sélection et découvrez les offres des vendeurs partenaires.",
+      searchPlaceholder:"Rechercher des produits...", emptyTitle:"Notre sélection de produits est en préparation",
+      emptyText:"Les produits apparaîtront ici après vérification des informations du vendeur et des liens affiliés suivis.",
+      howEyebrow:"COMMENT FONCTIONNE BEY GATE", howTitle:"Un parcours clair, de la découverte à l’achat", step1Title:"Découvrir",
+      step1Text:"Parcourez les produits sélectionnés auprès de boutiques partenaires.", step2Title:"Comparer",
+      step2Text:"Consultez les informations du produit et du vendeur.", step3Title:"Choisir votre boutique",
+      step3Text:"Continuez sur le site du vendeur pour finaliser votre achat.", footerText:"BEY GATE est une plateforme de découverte de produits. Les achats sont effectués sur le site du vendeur.",
+      disclosureTitle:"Transparence sur l’affiliation", disclosureText:"Certains liens vers les vendeurs peuvent être affiliés. BEY GATE peut recevoir une commission si vous achetez via ces liens, sans frais supplémentaires. Les vendeurs gèrent le paiement, la livraison, les retours et le service client.",
+      rights:"Tous droits réservés.", view:"Voir chez le vendeur", saved:"Produits enregistrés", noneSaved:"Vous n’avez encore aucun produit enregistré.", noResults:"Aucun produit ne correspond à votre recherche."
+    },
+    ar: {
+      topline:"منتجات من العالم كله، عبر بوابة واحدة.", tagline:"اكتشف. قارن. اختر.", language:"اللغة",
+      eyebrow:"اكتشاف التسوق العالمي", heroTitle:'اعثر على ما تحب.<em> واختر أين تشتري.</em>',
+      heroText:"اكتشف منتجات من شركاء تسوق حول العالم. قارن التفاصيل ثم انتقل مباشرة إلى موقع البائع لإتمام الشراء.",
+      explore:"اكتشف المنتجات", trust:"اكتشاف مستقل · الشراء لدى البائع", all:"كل المنتجات", tech:"التكنولوجيا",
+      home:"المنزل", style:"الأزياء", fitness:"الرياضة", beauty:"الجمال", curated:"اكتشف BEY GATE",
+      discoverTitle:"منتجات تستحق الاكتشاف", discoverText:"ابحث في المجموعة واستكشف عروض المتاجر المشاركة.",
+      searchPlaceholder:"ابحث عن المنتجات...", emptyTitle:"نعمل على تجهيز مجموعة المنتجات",
+      emptyText:"ستظهر المنتجات هنا بعد التثبت من بيانات البائع وروابط الإحالة القابلة للتتبع.",
+      howEyebrow:"كيف تعمل BEY GATE", howTitle:"طريق واضح من اكتشاف المنتج إلى شرائه", step1Title:"اكتشف",
+      step1Text:"تصفح المنتجات المختارة من المتاجر المشاركة.", step2Title:"قارن",
+      step2Text:"راجع معلومات المنتج وبيانات البائع.", step3Title:"اختر متجرك",
+      step3Text:"انتقل إلى موقع البائع لإتمام عملية الشراء.", footerText:"BEY GATE منصة لاكتشاف المنتجات. تتم عمليات الشراء على موقع البائع.",
+      disclosureTitle:"الإفصاح عن روابط الإحالة", disclosureText:"قد تكون بعض روابط البائعين روابط إحالة. قد تحصل BEY GATE على عمولة عند الشراء من خلالها دون تكلفة إضافية عليك. يتولى البائع الدفع والتوصيل والإرجاع وخدمة العملاء.",
+      rights:"جميع الحقوق محفوظة.", view:"زيارة متجر البائع", saved:"المنتجات المحفوظة", noneSaved:"لم تحفظ أي منتج بعد.", noResults:"لا توجد منتجات تطابق بحثك."
+    }
+  };
+  let lang = "en", category = "all";
+  const saved = new Set();
+  const $ = s => document.querySelector(s);
+  const text = (obj) => obj && (obj[lang] || obj.en || Object.values(obj)[0]) || "";
+  function render() {
+    const query = ($("#search").value || "").trim().toLowerCase();
+    const list = products.filter(p => (category === "all" || p.category === category) &&
+      (!query || [text(p.name), text(p.description), p.merchant || ""].join(" ").toLowerCase().includes(query)));
+    $("#productGrid").innerHTML = list.map(p => {
+      const safeUrl = typeof p.affiliateUrl === "string" && /^https:\/\//i.test(p.affiliateUrl);
+      const safeImage = typeof p.image === "string" && /^https:\/\//i.test(p.image);
+      return `<article class="product-card">
+        <div class="product-image">${safeImage ? `<img src="${escapeHtml(p.image)}" alt="">` : `<span>BEY GATE</span>`}
+        <button class="save" type="button" data-save="${escapeHtml(p.id)}" aria-label="Save product">${saved.has(p.id) ? "♥" : "♡"}</button></div>
+        <div class="product-info"><small>${escapeHtml(p.category || "")}</small><h3>${escapeHtml(text(p.name))}</h3>
+        <p>${escapeHtml(text(p.description))}</p><div class="product-bottom"><b>${escapeHtml(p.price || "")}</b>
+        ${safeUrl ? `<a class="visit" href="${escapeHtml(p.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">${escapeHtml(translations[lang].view)} ↗</a>` : ""}</div>
+        <small class="merchant">${escapeHtml(p.merchant || "")}</small></div></article>`;
+    }).join("");
+    $("#emptyState").hidden = list.length > 0;
+    if (!list.length) $("#emptyState p").textContent = products.length ? translations[lang].noResults : translations[lang].emptyText;
+    $("#emptyState h3").textContent = products.length ? translations[lang].noResults : translations[lang].emptyTitle;
+    $("#savedCount").textContent = saved.size;
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function setLanguage(next) {
+    lang = translations[next] ? next : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const value = translations[lang][el.dataset.i18n];
+      if (value) el.innerHTML = value;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const value = translations[lang][el.dataset.i18nPlaceholder];
+      if (value) el.placeholder = value;
+    });
+    render();
+  }
+  $("#language").addEventListener("change", e => setLanguage(e.target.value));
+  $("#search").addEventListener("input", render);
+  document.querySelectorAll(".category").forEach(btn => btn.addEventListener("click", () => {
+    category = btn.dataset.category;
+    document.querySelectorAll(".category").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  }));
+  $("#productGrid").addEventListener("click", e => {
+    const button = e.target.closest("[data-save]");
+    if (!button) return;
+    const id = button.dataset.save;
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    render();
+  });
+  $("#savedButton").addEventListener("click", () => {
+    const names = products.filter(p => saved.has(p.id)).map(p => text(p.name));
+    alert(names.length ? translations[lang].saved + ":\n" + names.join("\n") : translations[lang].noneSaved);
+  });
+  $("#year").textContent = new Date().getFullYear();
+  setLanguage("en");
+})();

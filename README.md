@@ -1,27 +1,32 @@
-# BEY GATE v1 — Front-end prototype
-
-This is a responsive, multilingual front-end concept for BEY GATE.
-
-## Open
-Open `index.html` in a modern browser. No build step is required.
+# BEY GATE — updated front-end
 
 ## Included
-- English, French and Arabic interface with RTL support
-- Responsive desktop and mobile layout
-- Product discovery cards with category filters and search
-- Save/favourite interaction
-- Affiliate disclosure
-- Demo newsletter form
-- Brand colors and typography
+- Responsive layout for mobile and desktop.
+- English, French and Arabic interface with RTL support.
+- Category filtering and product search.
+- Save/favourite interaction.
+- Affiliate disclosure and outbound retailer links.
+- Impact site verification meta tag retained.
+- Product catalogue separated into `products.js`.
 
-## Important limitations
-- Product listings and prices are illustrative demo content.
-- Product buttons do not lead to real stores.
-- No affiliate tracking, merchant feeds, database, user accounts, admin dashboard, checkout, or live newsletter service is connected.
-- The prototype does not claim that any retailer offer or price is currently available.
-- Before public launch, replace demo listings with approved affiliate offers and real tracked URLs, confirm each affiliate program permits the intended traffic sources, add privacy/terms/cookie policies, and connect a secure backend.
+## Important
+The product catalogue is intentionally empty. Add only real offers for which BEY GATE has permission to promote and a verified tracked affiliate URL. Do not publish ordinary retailer URLs as affiliate links unless the affiliate program confirms they are tracked.
+
+### Add a product
+Edit `products.js` and add an object to `window.BEY_GATE_PRODUCTS` using the example at the top of that file. Use:
+- `id`
+- `category`
+- `image` (HTTPS)
+- `price`
+- `merchant`
+- `affiliateUrl` (the actual tracked affiliate URL)
+- `name` and `description` with `en`, `fr`, and `ar` values
 
 ## Files
-- `index.html` — page structure
-- `style.css` — responsive visual design
-- `app.js` — translations, sample catalog and front-end interactions
+- `index.html` — page structure and Impact verification.
+- `style.css` — responsive visual design.
+- `app.js` — language, search, filters, saved products and retailer links.
+- `products.js` — real product catalogue.
+
+## Not included
+This is a front-end update. It does not create an Impact partnership, approve an affiliate account, generate tracking links, connect a product feed, store user accounts, or provide an admin dashboard. Those require separate account/network configuration and backend services.
